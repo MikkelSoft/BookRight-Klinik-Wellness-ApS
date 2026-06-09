@@ -4,12 +4,12 @@ namespace BookSoft.Domain.Entities
 {
     // En tidsbegrænset kampagne der giver rabat på udvalgte behandlingstyper.
     // Eksempel: "Forårskampagne: 20% på massage i april".
-    // Kampagner oprettes af administrationen og bruges af KampagneRabat-strategien.
+    // Kampagner oprettes af administrationen og bruges af CampaignDiscount-strategien.
     public class Campaign : AggregateRoot
     {
-        public string Navn { get; private set; } = null!;
-        public DateTime StartDato { get; private set; }
-        public DateTime SlutDato { get; private set; }
+        public string CampaignName { get; private set; } = null!;
+        public DateTime StartDate { get; private set; }
+        public DateTime EndDate { get; private set; }
 
         //Rabatprocent som decimaltal — f.eks. 0.20 for 20%.
         public decimal DiscountProcent { get; private set; }
@@ -23,18 +23,18 @@ namespace BookSoft.Domain.Entities
         // Krævet af EF Core
         private Campaign() { }
 
-        public Campaign(string navn, DateTime startDato, DateTime slutDato, decimal rabatProcent, List<AppointmentTypeEnum> gælderFor)
+        public Campaign(string campaignName, DateTime startDate, DateTime endDate, decimal rabatProcent, List<AppointmentTypeEnum> gælderFor)
         {
-            Navn = navn;
-            StartDato = startDato;
-            SlutDato = slutDato;
+            CampaignName = campaignName;
+            StartDate = startDate;
+            EndDate = endDate;
             DiscountProcent = rabatProcent;
             ValidFor = gælderFor;
         }
 
         /// <summary>Returnerer true hvis kampagnen er aktiv på den givne dato.</summary>
-        public bool ErAktiv(DateTime dato) =>
-            dato.Date >= StartDato.Date && dato.Date <= SlutDato.Date;
+        public bool ErAktiv(DateTime date) =>
+            date.Date >= StartDate.Date && date.Date <= EndDate.Date;
 
         /// <summary>
         /// Returnerer true hvis kampagnen gælder for den givne behandlingstype.

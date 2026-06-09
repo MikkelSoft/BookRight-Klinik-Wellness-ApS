@@ -11,7 +11,7 @@
             <h3>@(Clinic == null ? "Ny klinik" : "Rediger klinik")</h3>
 
             <label>Kliniknavnet</label>
-            <input @bind="navn" placeholder="fx Østerbro Fysioterapi" />
+            <input @bind="name" placeholder="fx Østerbro Fysioterapi" />
 
             @if (errorMsg != null)
             {
@@ -36,28 +36,28 @@
     [Parameter] public EventCallback OnSaved { get; set; }
     [Parameter] public EventCallback OnCancelled { get; set; }
 
-    string navn = "";
+    string name = "";
     string? errorMsg;
     bool saving;
 
     protected override void OnParametersSet()
     {
         if (!IsVisible) return;
-        navn = Clinic?.ClinicName ?? "";
+        name = Clinic?.ClinicName ?? "";
         errorMsg = null;
     }
 
     async Task Save()
     {
         errorMsg = null;
-        if (string.IsNullOrWhiteSpace(navn)) { errorMsg = "Klinikkens navn er påkrævet."; return; }
+        if (string.IsNullOrWhiteSpace(name)) { errorMsg = "Klinikkens name er påkrævet."; return; }
         saving = true;
         try
         {
             if (Clinic == null)
-                await AddClinicUseCase.Run(new AddClinicRequest(navn.Trim()));
+                await AddClinicUseCase.Run(new AddClinicRequest(name.Trim()));
             else
-                await UpdateClinicUseCase.Run(new UpdateClinicRequest(Clinic.Id, navn.Trim()));
+                await UpdateClinicUseCase.Run(new UpdateClinicRequest(Clinic.Id, name.Trim()));
 
             await OnSaved.InvokeAsync();
         }

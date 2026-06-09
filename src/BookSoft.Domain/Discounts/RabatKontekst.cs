@@ -3,11 +3,11 @@ using BookSoft.Domain.Enums;
 
 namespace BookSoft.Domain.Rabatter
 {
-    // alt det en rabat strategi skal bruge for at beregne rabatten
-    public record RabatKontekst(
+    // alt det en rabat strategy skal bruge for at beregne rabatten
+    public record DiscountContext(
         Patient Patient,
         AppointmentTypeEnum BehandlingsType,
-        decimal BasisPris,
+        decimal BasicPrice,
         DateTime BookingDato,
         IReadOnlyList<Campaign> AktiveKampagner
     );

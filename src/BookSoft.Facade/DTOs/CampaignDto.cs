@@ -2,9 +2,9 @@ namespace BookSoft.Facade.DTOs
 {
     public record CampaignDto(
         Guid Id,
-        string Navn,
+        string Name,
         DateTime StartDato,
-        DateTime SlutDato,
+        DateTime EndDate,
         decimal DiscountProcent,   // 0.20 = 20%
         List<string> ValidFor      // empty = gælder alle behandlingstyper
     );

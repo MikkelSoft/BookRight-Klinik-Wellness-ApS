@@ -32,7 +32,7 @@
                          style="background: @GetColor(c.Id)"
                          @onclick:stopPropagation
                          @onclick="() => OpenDetail(c)">
-                        @c.Navn — @((c.DiscountProcent * 100).ToString("0"))%
+                        @c.Name — @((c.DiscountProcent * 100).ToString("0"))%
                     </div>
                 }
             </div>
@@ -70,7 +70,7 @@
     async Task OnSaved() { showModal = false; await Load(); }
 
     IEnumerable<CampaignDto> CampaignsOn(DateTime date) =>
-        campaigns.Where(c => date.Date >= c.StartDato.Date && date.Date <= c.SlutDato.Date);
+        campaigns.Where(c => date.Date >= c.StartDato.Date && date.Date <= c.EndDate.Date);
 
     List<CalendarCell> CalendarCells
     {

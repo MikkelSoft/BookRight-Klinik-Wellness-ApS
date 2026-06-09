@@ -14,20 +14,20 @@ namespace BookSoft.UseCases.Appointments
         private readonly IPatientRepo _patientRepo;
         private readonly IPractitionerRepo _practitionerRepo;
         private readonly ICampaignRepo _campaignRepo;
-        private readonly RabatService _rabatService;
+        private readonly DiscountService _DiscountService;
 
         public CreateNewAppointmentUseCase(
             IAppointmentRepo appointmentRepo,
             IPatientRepo patientRepo,
             IPractitionerRepo practitionerRepo,
             ICampaignRepo campaignRepo,
-            RabatService rabatService)
+            DiscountService DiscountService)
         {
             _appointmentRepo = appointmentRepo;
             _patientRepo = patientRepo;
             _practitionerRepo = practitionerRepo;
             _campaignRepo = campaignRepo;
-            _rabatService = rabatService;
+            _DiscountService = DiscountService;
         }
 
         public async Task Run(CreateNewAppointmentRequest request)
@@ -63,8 +63,8 @@ namespace BookSoft.UseCases.Appointments
             // hent aktive kampagner og kør rabat strategierne
             var aktiveKampagner = await _campaignRepo.GetAktiveAsync(start);
 
-            var kontekst = new RabatKontekst(patient, behandlingsType, basisPris, start, aktiveKampagner);
-            var (endeligPris, anvendtRabatType) = _rabatService.BeregnBedsteRabat(kontekst);
+            var context = new DiscountContext(patient, behandlingsType, basisPris, start, aktiveKampagner);
+            var (endeligPris, anvendtRabatType) = _DiscountService.BeregnBedsteRabat(context);
 
             var aftale = Appointment.CreateNewAppointment(
                 request.PatientId, request.PractitionerId, request.ClinicId,

@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("BookSoft.Domain")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9e279f01a8d6c56068cf39f08c970c82530856ea")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+dad691624cf9ba28f85267a2fbde5208ee38f15f")]
 [assembly: System.Reflection.AssemblyProductAttribute("BookSoft.Domain")]
 [assembly: System.Reflection.AssemblyTitleAttribute("BookSoft.Domain")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

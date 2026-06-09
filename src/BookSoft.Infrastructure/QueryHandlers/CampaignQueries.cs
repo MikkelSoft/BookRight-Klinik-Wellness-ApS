@@ -20,9 +20,9 @@ namespace BookSoft.Infrastructure.QueryHandlers
 
             return campaigns.Select(c => new CampaignDto(
                 c.ID,
-                c.Navn,
+                c.Name,
                 c.StartDato,
-                c.SlutDato,
+                c.EndDate,
                 c.DiscountProcent,
                 c.ValidFor.Select(t => t.ToString()).ToList()
             )).ToList();

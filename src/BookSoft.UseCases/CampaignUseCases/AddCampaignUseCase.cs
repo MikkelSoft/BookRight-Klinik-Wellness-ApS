@@ -14,9 +14,9 @@ namespace BookSoft.UseCases.CampaignUseCases
         public async Task Run(AddCampaignRequest request)
         {
             var campaign = new Campaign(
-                request.Navn,
+                request.Name,
                 request.StartDato,
-                request.SlutDato,
+                request.EndDate,
                 request.DiscountProcent,
                 request.ValidFor
             );

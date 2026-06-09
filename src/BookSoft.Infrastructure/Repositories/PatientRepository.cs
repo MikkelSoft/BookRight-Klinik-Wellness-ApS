@@ -23,7 +23,7 @@ public class PatientRepository : IPatientRepo
             .Include(p => p.Appointments)
             .ToListAsync();
     }
-    // GET by Id — Transactions inkluderes til loyalitetsberegning i RabatService
+    // GET by Id — Transactions inkluderes til loyalitetsberegning i DiscountService
     public async Task<Patient?> GetByIdAsync(Guid id)
     {
         return await _db.Patients

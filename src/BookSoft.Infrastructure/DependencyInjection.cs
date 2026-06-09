@@ -37,14 +37,14 @@ public static class InfrastructureServiceCollectionExtensions
         services.AddScoped<ITransactionQueries, TransactionQueriesImp>();
         services.AddScoped<ICampaignQueries, CampaignQueriesImp>();
 
-        // rabat strategier - alle registreres som IRabatBeregner
-        // RabatService får dem injected som IEnumerable og kører dem i parallel
-        services.AddScoped<IRabatBeregner, BronzeLoyalitetRabat>();
-        services.AddScoped<IRabatBeregner, SolvLoyalitetRabat>();
-        services.AddScoped<IRabatBeregner, GuldLoyalitetRabat>();
-        services.AddScoped<IRabatBeregner, FoedselsdagsRabat>();
-        services.AddScoped<IRabatBeregner, KampagneRabat>();
-        services.AddScoped<RabatService>();
+        // rabat strategies - alle registreres som IDiscountCalc
+        // DiscountService får dem injected som IEnumerable og kører dem i parallel
+        services.AddScoped<IDiscountCalc, BronzeLoyaltyDiscount>();
+        services.AddScoped<IDiscountCalc, SilverLoyaltyDiscount>();
+        services.AddScoped<IDiscountCalc, GoldLoyaltyDiscount>();
+        services.AddScoped<IDiscountCalc, BirthdayDiscount>();
+        services.AddScoped<IDiscountCalc, CampaignDiscount>();
+        services.AddScoped<DiscountService>();
 
         return services;
     }

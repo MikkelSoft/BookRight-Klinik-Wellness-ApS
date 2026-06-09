@@ -3,9 +3,9 @@ using BookSoft.Domain.Enums;
 namespace BookSoft.Facade.DTOs
 {
     public record AddCampaignRequest(
-        string Navn,
+        string Name,
         DateTime StartDato,
-        DateTime SlutDato,
+        DateTime EndDate,
         decimal DiscountProcent,
         List<AppointmentTypeEnum> ValidFor
     );

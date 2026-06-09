@@ -8,12 +8,12 @@
 {
     <div class="modal-overlay" @onclick="Cancel">
         <div class="modal" @onclick:stopPropagation>
-            <h3>@(Campaign == null ? "Ny kampagne" : Campaign.Navn)</h3>
+            <h3>@(Campaign == null ? "Ny kampagne" : Campaign.Name)</h3>
 
             @if (Campaign == null)
             {
                 <label>Kampagnenavn</label>
-                <input @bind="navn" placeholder="fx Forårskampagne 2026" />
+                <input @bind="name" placeholder="fx Forårskampagne 2026" />
 
                 <label>Rabatprocent (%)</label>
                 <input @bind="discountPct" type="number" min="1" max="100" placeholder="fx 20" />
@@ -21,8 +21,8 @@
                 <label>Startdato</label>
                 <input @bind="startDato" type="date" />
 
-                <label>Slutdato</label>
-                <input @bind="slutDato" type="date" />
+                <label>EndDate</label>
+                <input @bind="EndDate" type="date" />
 
                 <label>Gælder for (tomt = alle behandlingstyper)</label>
                 <div class="checkbox-group">
@@ -45,7 +45,7 @@
                 </div>
                 <div class="detail-row">
                     <span class="detail-label">Periode</span>
-                    <span class="detail-value">@Campaign.StartDato.ToString("dd/MM/yyyy") – @Campaign.SlutDato.ToString("dd/MM/yyyy")</span>
+                    <span class="detail-value">@Campaign.StartDato.ToString("dd/MM/yyyy") – @Campaign.EndDate.ToString("dd/MM/yyyy")</span>
                 </div>
                 <div class="detail-row">
                     <span class="detail-label">Behandlingstyper</span>
@@ -86,25 +86,25 @@
     [Parameter] public EventCallback OnSaved { get; set; }
     [Parameter] public EventCallback OnCancelled { get; set; }
 
-    string navn = "";
+    string name = "";
     int discountPct = 10;
     DateTime startDato = DateTime.Today;
-    DateTime slutDato = DateTime.Today.AddDays(7);
+    DateTime EndDate = DateTime.Today.AddDays(7);
     List<AppointmentTypeEnum> validFor = [];
     string? errorMsg;
     bool saving;
 
     bool IsActive => Campaign != null &&
         DateTime.Today.Date >= Campaign.StartDato.Date &&
-        DateTime.Today.Date <= Campaign.SlutDato.Date;
+        DateTime.Today.Date <= Campaign.EndDate.Date;
 
     protected override void OnParametersSet()
     {
         if (!IsVisible || Campaign != null) return;
-        navn = "";
+        name = "";
         discountPct = 10;
         startDato = PreselectedDate?.Date ?? DateTime.Today;
-        slutDato = startDato.AddDays(7);
+        EndDate = startDato.AddDays(7);
         validFor = [];
         errorMsg = null;
     }
@@ -118,15 +118,15 @@
     async Task Save()
     {
         errorMsg = null;
-        if (string.IsNullOrWhiteSpace(navn)) { errorMsg = "Kampagnenavn er påkrævet."; return; }
-        if (slutDato < startDato) { errorMsg = "Slutdato skal være efter startdato."; return; }
+        if (string.IsNullOrWhiteSpace(name)) { errorMsg = "Kampagnenavn er påkrævet."; return; }
+        if (EndDate < startDato) { errorMsg = "EndDate skal være efter startdato."; return; }
         saving = true;
         try
         {
             await AddCampaignUseCase.Run(new AddCampaignRequest(
-                navn.Trim(),
+                name.Trim(),
                 startDato,
-                slutDato,
+                EndDate,
                 discountPct / 100m,
                 validFor
             ));

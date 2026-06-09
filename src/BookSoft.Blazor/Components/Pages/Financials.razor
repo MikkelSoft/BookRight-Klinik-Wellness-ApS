@@ -167,7 +167,7 @@
         cancelledCount  = appointments.Count(a => a.Status == AppointmentStatusEnum.Cancelled);
         scheduledCount  = appointments.Count(a => a.Status == AppointmentStatusEnum.Scheduled);
         avgRevenue      = completedCount > 0 ? Math.Round(totalRevenue / completedCount, 0) : 0;
-        activeCampaigns = campaigns.Count(c => DateTime.Today.Date >= c.StartDato.Date && DateTime.Today.Date <= c.SlutDato.Date);
+        activeCampaigns = campaigns.Count(c => DateTime.Today.Date >= c.StartDato.Date && DateTime.Today.Date <= c.EndDate.Date);
         maxTransaction  = transactions.Any() ? transactions.Max(t => t.Cost) : 0;
         uniquePatients  = transactions.Select(t => t.PatientId).Distinct().Count();
 

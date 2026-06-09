@@ -83,11 +83,11 @@ namespace BookSoft.Infrastructure.Migrations
                     b.Property<decimal>("DiscountProcent")
                         .HasColumnType("decimal(5,4)");
 
-                    b.Property<string>("Navn")
+                    b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<DateTime>("SlutDato")
+                    b.Property<DateTime>("EndDate")
                         .HasColumnType("datetime2");
 
                     b.Property<DateTime>("StartDato")

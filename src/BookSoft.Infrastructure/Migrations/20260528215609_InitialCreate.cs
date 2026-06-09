@@ -16,9 +16,9 @@ namespace BookSoft.Infrastructure.Migrations
                 columns: table => new
                 {
                     ID = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    Navn = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Name = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     StartDato = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    SlutDato = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    EndDate = table.Column<DateTime>(type: "datetime2", nullable: false),
                     DiscountProcent = table.Column<decimal>(type: "decimal(5,4)", nullable: false),
                     ValidFor = table.Column<string>(type: "nvarchar(max)", nullable: false)
                 },
