@@ -1,7 +1,7 @@
 using BookSoft.Domain.Entities;
 using BookSoft.Domain.Enums;
 
-namespace BookSoft.Domain.Rabatter
+namespace BookSoft.Domain.Discounts
 {
     // alt det en rabat strategy skal bruge for at beregne rabatten
     public record DiscountContext(

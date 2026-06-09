@@ -1,6 +1,6 @@
-using BookSoft.Domain.Rabatter.Strategier;
+using BookSoft.Domain.Discounts.Strategier;
 
-namespace BookSoft.Domain.Rabatter
+namespace BookSoft.Domain.Discounts
 {
     // kører alle rabat strategies og returnere den bedste (laveste pris)
     // bruger Parallel.ForEach fordi beregningerne er cpu-bound og uafhængige af hinanden

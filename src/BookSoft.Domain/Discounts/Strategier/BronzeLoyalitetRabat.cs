@@ -1,6 +1,6 @@
 using BookSoft.Domain.Enums;
 
-namespace BookSoft.Domain.Rabatter.Strategier
+namespace BookSoft.Domain.Discounts.Strategier
 {
     // 5% rabat til bronze kunder (købt for 3000+ kr de seneste 12 mdr)
     public class BronzeLoyaltyDiscount : IDiscountCalc

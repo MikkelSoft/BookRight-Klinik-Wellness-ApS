@@ -1,4 +1,4 @@
-namespace BookSoft.Domain.Rabatter.Strategier
+namespace BookSoft.Domain.Discounts.Strategier
 {
     // 25% rabat i patientens fødselsdagsmåned
     public class BirthdayDiscount : IDiscountCalc

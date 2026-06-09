@@ -50,3 +50,7 @@ C:\Users\SEBEI\source\sebastex\BookRight-Klinik-Wellness-ApS\src\BookSoft.Facade
 C:\Users\SEBEI\source\sebastex\BookRight-Klinik-Wellness-ApS\src\BookSoft.Facade\bin\Debug\net10.0\BookSoft.Domain.pdb
 C:\Users\SEBEI\source\sebastex\BookRight-Klinik-Wellness-ApS\src\BookSoft.Facade\obj\Debug\net10.0\BookSoft.Facade.csproj.AssemblyReference.cache
 C:\Users\SEBEI\source\sebastex\BookRight-Klinik-Wellness-ApS\src\BookSoft.Facade\obj\Debug\net10.0\BookSoft.A3AC958A.Up2Date
+C:\Users\PC\source\repos\BookRight-Klinik-Wellness-ApS\src\BookSoft.Facade\bin\Debug\net10.0\BookSoft.Domain.dll
+C:\Users\PC\source\repos\BookRight-Klinik-Wellness-ApS\src\BookSoft.Facade\bin\Debug\net10.0\BookSoft.Domain.pdb
+C:\Users\PC\source\repos\BookRight-Klinik-Wellness-ApS\src\BookSoft.Facade\obj\Debug\net10.0\BookSoft.Facade.csproj.AssemblyReference.cache
+C:\Users\PC\source\repos\BookRight-Klinik-Wellness-ApS\src\BookSoft.Facade\obj\Debug\net10.0\BookSoft.A3AC958A.Up2Date

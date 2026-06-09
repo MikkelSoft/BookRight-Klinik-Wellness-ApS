@@ -1,4 +1,4 @@
-namespace BookSoft.Domain.Rabatter
+namespace BookSoft.Domain.Discounts
 {
     // strategy interface - hver rabattype implementerer denne
     // DiscountService kalder alle og vælger den bedste

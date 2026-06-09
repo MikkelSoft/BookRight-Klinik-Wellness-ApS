@@ -23,13 +23,13 @@ namespace BookSoft.Domain.Entities
         // Krævet af EF Core
         private Campaign() { }
 
-        public Campaign(string campaignName, DateTime startDate, DateTime endDate, decimal rabatProcent, List<AppointmentTypeEnum> gælderFor)
+        public Campaign(string campaignName, DateTime startDate, DateTime endDate, decimal rabatProcent, List<AppointmentTypeEnum> validFor)
         {
             CampaignName = campaignName;
             StartDate = startDate;
             EndDate = endDate;
             DiscountProcent = rabatProcent;
-            ValidFor = gælderFor;
+            ValidFor = validFor;
         }
 
         /// <summary>Returnerer true hvis kampagnen er aktiv på den givne dato.</summary>

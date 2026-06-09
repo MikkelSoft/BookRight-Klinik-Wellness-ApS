@@ -1,4 +1,4 @@
-namespace BookSoft.Domain.Rabatter
+namespace BookSoft.Domain.Discounts
 {
     // resultatet fra en enkelt strategy
     // DiscountService sammenligner alle results og tager den med laveste pris

@@ -1,5 +1,5 @@
-using BookSoft.Domain.Rabatter;
-using BookSoft.Domain.Rabatter.Strategier;
+using BookSoft.Domain.Discounts;
+using BookSoft.Domain.Discounts.Strategier;
 using BookSoft.Facade.Queries;
 using BookSoft.Infrastructure.Data;
 using BookSoft.Infrastructure.QueryHandlers;

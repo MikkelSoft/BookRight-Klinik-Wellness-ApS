@@ -1,7 +1,7 @@
 using BookSoft.Domain.Entities;
 using BookSoft.Domain.Enums;
 using BookSoft.Domain.Exceptions;
-using BookSoft.Domain.Rabatter;
+using BookSoft.Domain.Discounts;
 using BookSoft.Facade.DTOs;
 using BookSoft.Facade.UseCases;
 using BookSoft.UseCases.IRepositories;

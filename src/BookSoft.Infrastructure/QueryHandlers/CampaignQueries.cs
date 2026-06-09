@@ -15,13 +15,13 @@ namespace BookSoft.Infrastructure.QueryHandlers
         {
             var campaigns = await _db.Campaigns
                 .AsNoTracking()
-                .OrderBy(c => c.StartDato)
+                .OrderBy(c => c.StartDate)
                 .ToListAsync();
 
             return campaigns.Select(c => new CampaignDto(
                 c.ID,
-                c.Name,
-                c.StartDato,
+                c.CampaignName,
+                c.StartDate,
                 c.EndDate,
                 c.DiscountProcent,
                 c.ValidFor.Select(t => t.ToString()).ToList()

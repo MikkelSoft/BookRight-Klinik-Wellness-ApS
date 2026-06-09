@@ -1,5 +1,6 @@
 using BookSoft.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace BookSoft.Infrastructure.Data
 {
@@ -13,6 +14,8 @@ namespace BookSoft.Infrastructure.Data
         public DbSet<Transaction> Transactions => Set<Transaction>();
         public DbSet<Clinic> Clinics => Set<Clinic>();
         public DbSet<Campaign> Campaigns => Set<Campaign>();
+
+
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

@@ -1,4 +1,4 @@
-namespace BookSoft.Domain.Rabatter.Strategier
+namespace BookSoft.Domain.Discounts.Strategier
 {
     // finder den bedste aktive kampagne for behandlingstypen og returnere rabatten
     public class CampaignDiscount : IDiscountCalc
@@ -15,7 +15,7 @@ namespace BookSoft.Domain.Rabatter.Strategier
                 return null;
 
             decimal pris = context.BasicPrice * (1 - bedsteKampagne.DiscountProcent);
-            return new DiscountResult($"Kampagne: {bedsteKampagne.Navn} ({bedsteKampagne.DiscountProcent * 100:0}%)", bedsteKampagne.DiscountProcent, pris);
+            return new DiscountResult($"Kampagne: {bedsteKampagne.CampaignName} ({bedsteKampagne.DiscountProcent * 100:0}%)", bedsteKampagne.DiscountProcent, pris);
         }
     }
 }

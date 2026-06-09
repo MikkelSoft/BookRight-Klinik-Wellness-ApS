@@ -1,5 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Options;
 
 namespace BookSoft.Infrastructure.Data;
 
@@ -13,8 +15,8 @@ public class BookSoftDbContextFactory : IDesignTimeDbContextFactory<BookSoftDbCo
     {
         var opts = new DbContextOptionsBuilder<BookSoftDbContext>();
         opts.UseSqlServer(
-            "Server=(localdb)\\mssqllocaldb;Database=BookSoftDB;Trusted_Connection=True;TrustServerCertificate=True");
-
+            "Server=localhost;Database=BookSoftDB;Trusted_Connection=True;TrustServerCertificate=True");
         return new BookSoftDbContext(opts.Options);
     }
 }
+
