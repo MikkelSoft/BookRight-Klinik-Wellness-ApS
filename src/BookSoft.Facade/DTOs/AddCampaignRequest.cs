@@ -4,9 +4,9 @@ namespace BookSoft.Facade.DTOs
 {
     public record AddCampaignRequest(
         string Name,
-        DateTime StartDato,
+        DateTime StartDate,
         DateTime EndDate,
-        decimal DiscountProcent,
+        decimal DiscountPercent,
         List<AppointmentTypeEnum> ValidFor
     );
 }

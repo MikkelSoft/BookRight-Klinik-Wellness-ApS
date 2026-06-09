@@ -6,4 +6,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <None Include="Discounts\Strategies\BronzeLoyaltyDiscount.cs" />
+  </ItemGroup>
+
 </Project>

@@ -2989,7 +2989,7 @@
         name = _ref.name;
     // Offsets are the actual position the popper needs to have to be
     // properly positioned near its reference element
-    // This is the most basic placement, and will be adjusted by
+    // This is the most base placement, and will be adjusted by
     // the modifiers in the next step
     state.modifiersData[name] = computeOffsets({
       reference: state.rects.reference,

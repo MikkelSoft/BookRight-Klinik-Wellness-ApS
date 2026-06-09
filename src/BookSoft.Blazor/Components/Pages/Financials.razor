@@ -167,7 +167,7 @@
         cancelledCount  = appointments.Count(a => a.Status == AppointmentStatusEnum.Cancelled);
         scheduledCount  = appointments.Count(a => a.Status == AppointmentStatusEnum.Scheduled);
         avgRevenue      = completedCount > 0 ? Math.Round(totalRevenue / completedCount, 0) : 0;
-        activeCampaigns = campaigns.Count(c => DateTime.Today.Date >= c.StartDato.Date && DateTime.Today.Date <= c.EndDate.Date);
+        activeCampaigns = campaigns.Count(c => DateTime.Today.Date >= c.StartDate.Date && DateTime.Today.Date <= c.EndDate.Date);
         maxTransaction  = transactions.Any() ? transactions.Max(t => t.Cost) : 0;
         uniquePatients  = transactions.Select(t => t.PatientId).Distinct().Count();
 
@@ -253,15 +253,15 @@
 
     static string ShortType(string t) => t switch
     {
-        "Fysioterapi30Min"          => "Fys 30",
-        "Fysioterapi45Min"          => "Fys 45",
-        "Fysioterapi60Min"          => "Fys 60",
+        "Physiotherapy30Min"          => "Fys 30",
+        "Physiotherapy45Min"          => "Fys 45",
+        "Physiotherapy60Min"          => "Fys 60",
         "Sportsmassage30Min"        => "Massage 30",
         "Sportsmassage60Min"        => "Massage 60",
-        "Akupunktur45Min"           => "Akupunktur",
-        "KostvejledningFoerste"     => "Kost - 1.",
-        "KostvejledningOpfoelgning" => "Kost - opf.",
-        "Holdtraening60Min"         => "Holdtræning",
+        "Acupuncture45Min"           => "Acupuncture",
+        "DietaryGuidance"     => "Kost - 1.",
+        "DietaryGuidanceFollowup" => "Kost - opf.",
+        "GroupExercise60Min"         => "Holdtræning",
         _ => t
     };
 }

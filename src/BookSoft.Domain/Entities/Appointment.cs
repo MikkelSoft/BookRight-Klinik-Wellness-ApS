@@ -18,14 +18,14 @@ namespace BookSoft.Domain.Entities
         public AppointmentStatusEnum AppointmentStatus { get; private set; }
         public AppointmentTypeEnum AppointmentType { get; private set; }
 
-        /// <summary>Endelig pris efter bedste rabat er anvendt.</summary>
-        public decimal Pris { get; private set; }
+        /// <summary>Endelig price efter bedste rabat er anvendt.</summary>
+        public decimal Price { get; private set; }
 
         /// <summary>
         /// Hvilken rabattype der blev anvendt, f.eks. "Bronze-loyalitet" eller "Fødselsdagsmåned".
         /// Null hvis ingen rabat var relevant.
         /// </summary>
-        public string? AnvendtRabatType { get; private set; }
+        public string? UsedDiscountType { get; private set; }
 
         // Navigation properties — loaded by EF when needed
         public virtual Practitioner? Practitioner { get; private set; }
@@ -58,7 +58,7 @@ namespace BookSoft.Domain.Entities
 
         private Appointment(Guid patientId, Guid practitionerId, Guid clinicId,
             string appointmentTypeString, DateTime appointmentStartTime,
-            decimal pris, string? anvendtRabatType)
+            decimal price, string? usedDiscountType)
         {
             PatientId = patientId != Guid.Empty ? patientId : throw new DomainException("PatientId mangler.");
             PractitionerId = practitionerId != Guid.Empty ? practitionerId : throw new DomainException("PractitionerId mangler.");
@@ -74,24 +74,24 @@ namespace BookSoft.Domain.Entities
 
             AppointmentStatus = AppointmentStatusEnum.Scheduled;
 
-            Pris = pris;
-            AnvendtRabatType = anvendtRabatType;
+            Price = price;
+            UsedDiscountType = usedDiscountType;
 
             if (AppointmentStartTime < DateTime.Now)
                 throw new DomainException("En aftale kan ikke oprettes i fortiden.");
         }
 
         /// <summary>
-        /// Opretter en ny aftale med den beregnede pris og eventuel rabattype.
+        /// Opretter en ny aftale med den beregnede price og eventuel rabattype.
         /// Kaldes fra CreateNewAppointmentUseCase efter rabatberegning.
         /// </summary>
         public static Appointment CreateNewAppointment(
             Guid patientId, Guid practitionerId, Guid clinicId,
             string appointmentTypeString, DateTime appointmentStartTime,
-            decimal pris, string? anvendtRabatType = null)
+            decimal price, string? usedDiscountType = null)
         {
             return new Appointment(patientId, practitionerId, clinicId,
-                appointmentTypeString, appointmentStartTime, pris, anvendtRabatType);
+                appointmentTypeString, appointmentStartTime, price, usedDiscountType);
         }
 
         /// <summary>
@@ -101,15 +101,15 @@ namespace BookSoft.Domain.Entities
         /// </summary>
         public static int GetDuration(AppointmentTypeEnum type) => type switch
         {
-            AppointmentTypeEnum.Fysioterapi30Min            => 30,
-            AppointmentTypeEnum.Fysioterapi45Min            => 45,
-            AppointmentTypeEnum.Fysioterapi60Min            => 60,
-            AppointmentTypeEnum.Sportsmassage30Min          => 30,
-            AppointmentTypeEnum.Sportsmassage60Min          => 60,
-            AppointmentTypeEnum.Akupunktur45Min             => 45,
-            AppointmentTypeEnum.KostvejledningFoerste       => 60,
-            AppointmentTypeEnum.KostvejledningOpfoelgning   => 30,
-            AppointmentTypeEnum.Holdtraening60Min           => 60,
+            AppointmentTypeEnum.Physiotherapy30Min              => 30,
+            AppointmentTypeEnum.Physiotherapy45Min              => 45,
+            AppointmentTypeEnum.Physiotherapy60Min              => 60,
+            AppointmentTypeEnum.Sportsmassage30Min              => 30,
+            AppointmentTypeEnum.Sportsmassage60Min              => 60,
+            AppointmentTypeEnum.Acupuncture45Min                => 45,
+            AppointmentTypeEnum.DietaryGuidance                 => 60,
+            AppointmentTypeEnum.DietaryGuidanceFollowup         => 30,
+            AppointmentTypeEnum.GroupExercise60Min               => 60,
             _ => throw new ArgumentOutOfRangeException(nameof(type))
         };
 
@@ -118,30 +118,30 @@ namespace BookSoft.Domain.Entities
         /// Tillægger 15% aftens-/weekendtillæg automatisk.
         /// Static så use casen kan beregne prisen inden rabatstrategierne køres.
         /// </summary>
-        public static decimal GetBasePris(AppointmentTypeEnum type, DateTime startTime)
+        public static decimal GetBasePrice(AppointmentTypeEnum type, DateTime startTime)
         {
             // Grundpris fra prislisten i opgavebeskrivelsen
-            decimal grundpris = type switch
+            decimal basePrice = type switch
             {
-                AppointmentTypeEnum.Fysioterapi30Min            => 395m,
-                AppointmentTypeEnum.Fysioterapi45Min            => 589m,
-                AppointmentTypeEnum.Fysioterapi60Min            => 745m,
-                AppointmentTypeEnum.Sportsmassage30Min          => 350m,
-                AppointmentTypeEnum.Sportsmassage60Min          => 699m,
-                AppointmentTypeEnum.Akupunktur45Min             => 550m,
-                AppointmentTypeEnum.KostvejledningFoerste       => 799m,
-                AppointmentTypeEnum.KostvejledningOpfoelgning   => 450m,
-                AppointmentTypeEnum.Holdtraening60Min           => 150m, // pr. deltager
+                AppointmentTypeEnum.Physiotherapy30Min           => 395m,
+                AppointmentTypeEnum.Physiotherapy45Min           => 589m,
+                AppointmentTypeEnum.Physiotherapy60Min           => 745m,
+                AppointmentTypeEnum.Sportsmassage30Min           => 350m,
+                AppointmentTypeEnum.Sportsmassage60Min           => 699m,
+                AppointmentTypeEnum.Acupuncture45Min             => 550m,
+                AppointmentTypeEnum.DietaryGuidance              => 799m,
+                AppointmentTypeEnum.DietaryGuidanceFollowup      => 450m,
+                AppointmentTypeEnum.GroupExercise60Min           => 150m, // pr. deltager
                 _ => throw new ArgumentOutOfRangeException(nameof(type))
             };
 
             // 15% tillæg på aften (17:00+) og weekendbookinger
-            bool erAften = startTime.Hour >= 17;
-            bool erWeekend = startTime.DayOfWeek is DayOfWeek.Saturday or DayOfWeek.Sunday;
+            bool isPast17Bool = startTime.Hour >= 17;
+            bool isWeekenedBool = startTime.DayOfWeek is DayOfWeek.Saturday or DayOfWeek.Sunday; //man kunne nok have 1 bool til alle 3?
 
-            return erAften || erWeekend
-                ? grundpris * 1.15m
-                : grundpris;
+			return isPast17Bool || isWeekenedBool
+                ? basePrice * 1.15m
+                : basePrice;
         }
     }
 }

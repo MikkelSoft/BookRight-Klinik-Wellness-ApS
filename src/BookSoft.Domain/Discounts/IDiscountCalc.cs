@@ -5,6 +5,6 @@ namespace BookSoft.Domain.Discounts
     public interface IDiscountCalc
     {
         // returnere null hvis strategien ikke er relevant for denne patient/booking
-        DiscountResult? CalculateDiscount(DiscountContext context);
+        DiscountResult? CalcDiscount(DiscountContext context);
     }
 }

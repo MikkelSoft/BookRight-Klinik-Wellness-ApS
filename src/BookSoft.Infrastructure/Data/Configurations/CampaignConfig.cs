@@ -12,7 +12,7 @@ public class CampaignConfig : IEntityTypeConfiguration<Campaign>
     {
         builder.HasKey(a => a.ID);
 
-        builder.Property(c => c.DiscountProcent)
+        builder.Property(c => c.DiscountPercent)
             .HasColumnType("decimal(5,4)");
 
         builder.PrimitiveCollection(c => c.ValidFor);

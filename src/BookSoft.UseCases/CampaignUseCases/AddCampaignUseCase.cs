@@ -15,9 +15,9 @@ namespace BookSoft.UseCases.CampaignUseCases
         {
             var campaign = new Campaign(
                 request.Name,
-                request.StartDato,
+                request.StartDate,
                 request.EndDate,
-                request.DiscountProcent,
+                request.DiscountPercent,
                 request.ValidFor
             );
 

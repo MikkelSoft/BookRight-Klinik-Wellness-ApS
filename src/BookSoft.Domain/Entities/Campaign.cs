@@ -11,8 +11,8 @@ namespace BookSoft.Domain.Entities
         public DateTime StartDate { get; private set; }
         public DateTime EndDate { get; private set; }
 
-        //Rabatprocent som decimaltal — f.eks. 0.20 for 20%.
-        public decimal DiscountProcent { get; private set; }
+        //Rabatpercent som decimaltal — f.eks. 0.20 for 20%.
+        public decimal DiscountPercent { get; private set; }
         public virtual List<Transaction> Transactions { get; private set; } = new();
 
 		// Hvilke behandlingstyper kampagnen gælder for.
@@ -23,16 +23,16 @@ namespace BookSoft.Domain.Entities
         // Krævet af EF Core
         private Campaign() { }
 
-        public Campaign(string campaignName, DateTime startDate, DateTime endDate, decimal rabatProcent, List<AppointmentTypeEnum> validFor)
+        public Campaign(string campaignName, DateTime startDate, DateTime endDate, decimal rabatPercent, List<AppointmentTypeEnum> validFor)
         {
             CampaignName = campaignName;
             StartDate = startDate;
             EndDate = endDate;
-            DiscountProcent = rabatProcent;
+            DiscountPercent = rabatPercent;
             ValidFor = validFor;
         }
 
-        /// <summary>Returnerer true hvis kampagnen er aktiv på den givne dato.</summary>
+        /// <summary>Returnerer true hvis kampagnen er aktiv på den givne date.</summary>
         public bool ErAktiv(DateTime date) =>
             date.Date >= StartDate.Date && date.Date <= EndDate.Date;
 

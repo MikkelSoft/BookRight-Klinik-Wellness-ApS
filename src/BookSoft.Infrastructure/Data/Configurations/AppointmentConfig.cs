@@ -14,7 +14,7 @@ public class AppointmentConfig : IEntityTypeConfiguration<Appointment>
             .IsRequired()
             .HasMaxLength(50);
 
-        builder.Property(a => a.Pris)
+        builder.Property(a => a.Price)
             .HasColumnType("decimal(18,2)");
     }
 }

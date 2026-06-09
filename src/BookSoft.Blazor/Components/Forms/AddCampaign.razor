@@ -15,11 +15,11 @@
                 <label>Kampagnenavn</label>
                 <input @bind="name" placeholder="fx Forårskampagne 2026" />
 
-                <label>Rabatprocent (%)</label>
+                <label>Rabatpercent (%)</label>
                 <input @bind="discountPct" type="number" min="1" max="100" placeholder="fx 20" />
 
-                <label>Startdato</label>
-                <input @bind="startDato" type="date" />
+                <label>Startdate</label>
+                <input @bind="startDate" type="date" />
 
                 <label>EndDate</label>
                 <input @bind="EndDate" type="date" />
@@ -41,11 +41,11 @@
             {
                 <div class="detail-row">
                     <span class="detail-label">Rabat</span>
-                    <span class="detail-value">@((Campaign.DiscountProcent * 100).ToString("0"))%</span>
+                    <span class="detail-value">@((Campaign.DiscountPercent * 100).ToString("0"))%</span>
                 </div>
                 <div class="detail-row">
                     <span class="detail-label">Periode</span>
-                    <span class="detail-value">@Campaign.StartDato.ToString("dd/MM/yyyy") – @Campaign.EndDate.ToString("dd/MM/yyyy")</span>
+                    <span class="detail-value">@Campaign.StartDate.ToString("dd/MM/yyyy") – @Campaign.EndDate.ToString("dd/MM/yyyy")</span>
                 </div>
                 <div class="detail-row">
                     <span class="detail-label">Behandlingstyper</span>
@@ -88,14 +88,14 @@
 
     string name = "";
     int discountPct = 10;
-    DateTime startDato = DateTime.Today;
+    DateTime startDate = DateTime.Today;
     DateTime EndDate = DateTime.Today.AddDays(7);
     List<AppointmentTypeEnum> validFor = [];
     string? errorMsg;
     bool saving;
 
     bool IsActive => Campaign != null &&
-        DateTime.Today.Date >= Campaign.StartDato.Date &&
+        DateTime.Today.Date >= Campaign.StartDate.Date &&
         DateTime.Today.Date <= Campaign.EndDate.Date;
 
     protected override void OnParametersSet()
@@ -103,8 +103,8 @@
         if (!IsVisible || Campaign != null) return;
         name = "";
         discountPct = 10;
-        startDato = PreselectedDate?.Date ?? DateTime.Today;
-        EndDate = startDato.AddDays(7);
+        startDate = PreselectedDate?.Date ?? DateTime.Today;
+        EndDate = startDate.AddDays(7);
         validFor = [];
         errorMsg = null;
     }
@@ -119,13 +119,13 @@
     {
         errorMsg = null;
         if (string.IsNullOrWhiteSpace(name)) { errorMsg = "Kampagnenavn er påkrævet."; return; }
-        if (EndDate < startDato) { errorMsg = "EndDate skal være efter startdato."; return; }
+        if (EndDate < startDate) { errorMsg = "EndDate skal være efter startdate."; return; }
         saving = true;
         try
         {
             await AddCampaignUseCase.Run(new AddCampaignRequest(
                 name.Trim(),
-                startDato,
+                startDate,
                 EndDate,
                 discountPct / 100m,
                 validFor
@@ -153,15 +153,15 @@
 
     static string FormatType(AppointmentTypeEnum t) => t switch
     {
-        AppointmentTypeEnum.Fysioterapi30Min          => "Fysioterapi 30 min",
-        AppointmentTypeEnum.Fysioterapi45Min          => "Fysioterapi 45 min",
-        AppointmentTypeEnum.Fysioterapi60Min          => "Fysioterapi 60 min",
+        AppointmentTypeEnum.Physiotherapy30Min          => "Physiotherapy 30 min",
+        AppointmentTypeEnum.Physiotherapy45Min          => "Physiotherapy 45 min",
+        AppointmentTypeEnum.Physiotherapy60Min          => "Physiotherapy 60 min",
         AppointmentTypeEnum.Sportsmassage30Min        => "Sportsmassage 30 min",
         AppointmentTypeEnum.Sportsmassage60Min        => "Sportsmassage 60 min",
-        AppointmentTypeEnum.Akupunktur45Min           => "Akupunktur 45 min",
-        AppointmentTypeEnum.KostvejledningFoerste     => "Kostvejledning - første",
-        AppointmentTypeEnum.KostvejledningOpfoelgning => "Kostvejledning - opfølgning",
-        AppointmentTypeEnum.Holdtraening60Min         => "Holdtræning 60 min",
+        AppointmentTypeEnum.Acupuncture45Min           => "Acupuncture 45 min",
+        AppointmentTypeEnum.DietaryGuidance     => "DietaryGuidance - første",
+        AppointmentTypeEnum.DietaryGuidanceFollowup => "DietaryGuidance - opfølgning",
+        AppointmentTypeEnum.GroupExercise60Min         => "Holdtræning 60 min",
         _ => t.ToString()
     };
 }

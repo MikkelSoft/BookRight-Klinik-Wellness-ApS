@@ -31,7 +31,7 @@ namespace BookSoft.Infrastructure.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<string>("AnvendtRabatType")
+                    b.Property<string>("UsedDiscountType")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime>("AppointmentEndTime")
@@ -63,7 +63,7 @@ namespace BookSoft.Infrastructure.Migrations
                     b.Property<Guid>("PractitionerId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<decimal>("Pris")
+                    b.Property<decimal>("price")
                         .HasColumnType("decimal(18,2)");
 
                     b.HasKey("ID");
@@ -83,7 +83,7 @@ namespace BookSoft.Infrastructure.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<decimal>("DiscountProcent")
+                    b.Property<decimal>("DiscountPercent")
                         .HasColumnType("decimal(5,4)");
 
                     b.Property<string>("Name")
@@ -93,7 +93,7 @@ namespace BookSoft.Infrastructure.Migrations
                     b.Property<DateTime>("EndDate")
                         .HasColumnType("datetime2");
 
-                    b.Property<DateTime>("StartDato")
+                    b.Property<DateTime>("StartDate")
                         .HasColumnType("datetime2");
 
                     b.PrimitiveCollection<string>("ValidFor")
@@ -181,7 +181,7 @@ namespace BookSoft.Infrastructure.Migrations
                     b.Property<int>("AppointmentType")
                         .HasColumnType("int");
 
-                    b.Property<decimal>("Beloeb")
+                    b.Property<decimal>("Amount")
                         .HasColumnType("decimal(18,2)");
 
                     b.Property<Guid?>("CampaignID")

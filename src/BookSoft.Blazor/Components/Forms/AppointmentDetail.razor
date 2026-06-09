@@ -35,14 +35,14 @@
                 <span class="detail-value">@Appointment.AppointmentStartTime.ToString("dd/MM/yyyy HH:mm") – @Appointment.AppointmentEndTime.ToString("HH:mm")</span>
             </div>
             <div class="detail-row">
-                <span class="detail-label">Pris</span>
-                <span class="detail-value">@Appointment.Pris.ToString("N0") kr</span>
+                <span class="detail-label">price</span>
+                <span class="detail-value">@Appointment.price.ToString("N0") kr</span>
             </div>
-            @if (Appointment.AnvendtRabatType != null)
+            @if (Appointment.UsedDiscountType != null)
             {
                 <div class="detail-row">
                     <span class="detail-label">Rabat</span>
-                    <span class="detail-value">@Appointment.AnvendtRabatType</span>
+                    <span class="detail-value">@Appointment.UsedDiscountType</span>
                 </div>
             }
 

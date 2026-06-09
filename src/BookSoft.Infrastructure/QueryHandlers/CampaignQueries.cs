@@ -23,7 +23,7 @@ namespace BookSoft.Infrastructure.QueryHandlers
                 c.CampaignName,
                 c.StartDate,
                 c.EndDate,
-                c.DiscountProcent,
+                c.DiscountPercent,
                 c.ValidFor.Select(t => t.ToString()).ToList()
             )).ToList();
         }

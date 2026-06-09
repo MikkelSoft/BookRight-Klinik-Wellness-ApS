@@ -68,7 +68,7 @@ public class TransactionRepository : ITransactionRepo
     {
         return await _db.Transactions
             .Where(t => t.TransactionDate >= from && t.TransactionDate <= to && t.Status == TransactionStatus.Completed)
-            .SumAsync(t => t.Beloeb, ct);
+            .SumAsync(t => t.Amount, ct);
     }
 
     // GET outstanding balance for a patient
@@ -76,7 +76,7 @@ public class TransactionRepository : ITransactionRepo
     {
         return await _db.Transactions
             .Where(t => t.PatientId == patientId && t.Status != TransactionStatus.Completed)
-            .SumAsync(t => t.Beloeb, ct);
+            .SumAsync(t => t.Amount, ct);
     }
 
     // CREATE

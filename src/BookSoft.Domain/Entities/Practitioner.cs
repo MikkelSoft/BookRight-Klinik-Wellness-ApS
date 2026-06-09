@@ -12,13 +12,13 @@ namespace BookSoft.Domain.Entities
         public string Specialty { get; protected set; } = null!;
 
         // autorisationstype styrer hvilke behandlinger behandleren må lave
-        public AutorisationsTypeEnum AutorisationsType { get; private set; }
+        public AutorisationTypeEnum AutorisationsType { get; private set; }
 
         private Practitioner() { } // kræves af ef core
 
         public Practitioner(string firstName, string middleNames, string lastName,
                             string email, string phoneNumber,
-                            string specialty, AutorisationsTypeEnum autorisationsType)
+                            string specialty, AutorisationTypeEnum autorisationsType)
             : base(firstName, middleNames, lastName, email, phoneNumber)
         {
             Specialty = specialty;
@@ -28,29 +28,29 @@ namespace BookSoft.Domain.Entities
         // tjekker om behandleren er autoriseret til den givne behandlingstype
         public bool KanUdfoereBehandling(AppointmentTypeEnum type) => AutorisationsType switch
         {
-            AutorisationsTypeEnum.Fysioterapeut =>
-                type is AppointmentTypeEnum.Fysioterapi30Min
-                     or AppointmentTypeEnum.Fysioterapi45Min
-                     or AppointmentTypeEnum.Fysioterapi60Min
-                     or AppointmentTypeEnum.Holdtraening60Min,
+            AutorisationTypeEnum.Physiotherapist =>
+                type is AppointmentTypeEnum.Physiotherapy30Min
+                     or AppointmentTypeEnum.Physiotherapy45Min
+                     or AppointmentTypeEnum.Physiotherapy60Min
+                     or AppointmentTypeEnum.GroupExercise60Min,
 
-            AutorisationsTypeEnum.Massoer =>
+            AutorisationTypeEnum.Sportsmasseuse =>
                 type is AppointmentTypeEnum.Sportsmassage30Min
                      or AppointmentTypeEnum.Sportsmassage60Min,
 
-            AutorisationsTypeEnum.Akupunktoer =>
-                type is AppointmentTypeEnum.Akupunktur45Min,
+            AutorisationTypeEnum.Acupuncturist =>
+                type is AppointmentTypeEnum.Acupuncture45Min,
 
-            AutorisationsTypeEnum.Kostvejleder =>
-                type is AppointmentTypeEnum.KostvejledningFoerste
-                     or AppointmentTypeEnum.KostvejledningOpfoelgning,
+            AutorisationTypeEnum.Dietician =>
+                type is AppointmentTypeEnum.DietaryGuidance
+                     or AppointmentTypeEnum.DietaryGuidanceFollowup,
 
             _ => throw new ArgumentOutOfRangeException(nameof(AutorisationsType))
         };
 
         public void UpdateDetails(string firstName, string middleNames, string lastName,
                                   string email, string phoneNumber,
-                                  string specialty, AutorisationsTypeEnum autorisationsType)
+                                  string specialty, AutorisationTypeEnum autorisationsType)
         {
             FullName = new FullName(firstName, middleNames, lastName);
             Email = email;

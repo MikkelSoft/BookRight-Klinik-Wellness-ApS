@@ -2,7 +2,7 @@ using BookSoft.Domain.Discounts.Strategier;
 
 namespace BookSoft.Domain.Discounts
 {
-    // kører alle rabat strategies og returnere den bedste (laveste pris)
+    // kører alle rabat strategies og returnere den bedste (laveste price)
     // bruger Parallel.ForEach fordi beregningerne er cpu-bound og uafhængige af hinanden
     public class DiscountService
     {
@@ -13,23 +13,23 @@ namespace BookSoft.Domain.Discounts
             _strategies = strategies.ToList();
         }
 
-        public (decimal EndeligPris, string? AnvendtRabatType) BeregnBedsteRabat(DiscountContext context)
+        public (decimal FinalPrice, string? UsedDiscountType) CalcBestDiscount(DiscountContext context)
         {
             var results = new System.Collections.Concurrent.ConcurrentBag<DiscountResult>();
 
             // kører alle strategies parallelt - trådsikker fordi vi bruger ConcurrentBag
             Parallel.ForEach(_strategies, strategy =>
             {
-                var result = strategy.CalculateDiscount(context);
+                var result = strategy.CalcDiscount(context);
                 if (result is not null)
                     results.Add(result);
             });
 
-            // tag den strategy der giver den laveste pris
+            // tag den strategy der giver den laveste price
             var bestPrice = results.OrderBy(r => r.PriceAfterDiscount).FirstOrDefault();
 
             return bestPrice is null
-                ? (context.BasicPrice, null)
+                ? (context.BasePrice, null)
                 : (bestPrice.PriceAfterDiscount, bestPrice.DiscountType);
         }
     }

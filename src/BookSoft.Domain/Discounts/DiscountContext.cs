@@ -6,9 +6,9 @@ namespace BookSoft.Domain.Discounts
     // alt det en rabat strategy skal bruge for at beregne rabatten
     public record DiscountContext(
         Patient Patient,
-        AppointmentTypeEnum BehandlingsType,
-        decimal BasicPrice,
-        DateTime BookingDato,
+        AppointmentTypeEnum AppointmentType,
+        decimal BasePrice,
+        DateTime BookingDate,
         IReadOnlyList<Campaign> AktiveKampagner
     );
 }

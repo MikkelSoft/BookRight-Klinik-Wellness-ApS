@@ -19,4 +19,3 @@ public class BookSoftDbContextFactory : IDesignTimeDbContextFactory<BookSoftDbCo
         return new BookSoftDbContext(opts.Options);
     }
 }
-

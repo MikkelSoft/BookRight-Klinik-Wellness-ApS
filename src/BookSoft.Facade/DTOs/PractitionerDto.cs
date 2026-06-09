@@ -9,6 +9,6 @@ namespace BookSoft.Facade.DTOs
         string Email,
         string PhoneNumber,
         string Specialty,
-        AutorisationsTypeEnum AutorisationsType
+        AutorisationTypeEnum AutorisationsType
     );
 }

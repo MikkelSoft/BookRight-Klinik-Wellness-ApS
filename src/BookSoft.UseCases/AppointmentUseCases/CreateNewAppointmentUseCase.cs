@@ -58,17 +58,17 @@ namespace BookSoft.UseCases.Appointments
                 throw new DomainException($"Behandler er allerede booket i tidsrummet {start:HH:mm}–{slut:HH:mm}.");
 
             // beregn basispris inkl evt aftens/weekendtillæg
-            decimal basisPris = Appointment.GetBasePris(behandlingsType, start);
+            decimal basisPris = Appointment.GetBasePrice(behandlingsType, start);
 
             // hent aktive kampagner og kør rabat strategierne
-            var aktiveKampagner = await _campaignRepo.GetAktiveAsync(start);
+            var aktiveKampagner = await _campaignRepo.GetActiveAsync(start);
 
             var context = new DiscountContext(patient, behandlingsType, basisPris, start, aktiveKampagner);
-            var (endeligPris, anvendtRabatType) = _DiscountService.BeregnBedsteRabat(context);
+            var (FinalPrice, UsedDiscountType) = _DiscountService.CalcBestDiscount(context);
 
             var aftale = Appointment.CreateNewAppointment(
                 request.PatientId, request.PractitionerId, request.ClinicId,
-                request.AppointmentTypeString, start, endeligPris, anvendtRabatType);
+                request.AppointmentTypeString, start, FinalPrice, UsedDiscountType);
 
             await _appointmentRepo.AddAsync(aftale);
             await _appointmentRepo.SaveAsync();

@@ -121,15 +121,15 @@
 
     static string FormatType(AppointmentTypeEnum t) => t switch
     {
-        AppointmentTypeEnum.Fysioterapi30Min         => "Fysioterapi 30 min (395 kr)",
-        AppointmentTypeEnum.Fysioterapi45Min         => "Fysioterapi 45 min (589 kr)",
-        AppointmentTypeEnum.Fysioterapi60Min         => "Fysioterapi 60 min (745 kr)",
+        AppointmentTypeEnum.Physiotherapy30Min         => "Physiotherapy 30 min (395 kr)",
+        AppointmentTypeEnum.Physiotherapy45Min         => "Physiotherapy 45 min (589 kr)",
+        AppointmentTypeEnum.Physiotherapy60Min         => "Physiotherapy 60 min (745 kr)",
         AppointmentTypeEnum.Sportsmassage30Min       => "Sportsmassage 30 min (350 kr)",
         AppointmentTypeEnum.Sportsmassage60Min       => "Sportsmassage 60 min (699 kr)",
-        AppointmentTypeEnum.Akupunktur45Min          => "Akupunktur 45 min (550 kr)",
-        AppointmentTypeEnum.KostvejledningFoerste    => "Kostvejledning - første (799 kr)",
-        AppointmentTypeEnum.KostvejledningOpfoelgning=> "Kostvejledning - opfølgning (450 kr)",
-        AppointmentTypeEnum.Holdtraening60Min        => "Holdtræning 60 min (150 kr)",
+        AppointmentTypeEnum.Acupuncture45Min          => "Acupuncture 45 min (550 kr)",
+        AppointmentTypeEnum.DietaryGuidance    => "DietaryGuidance - første (799 kr)",
+        AppointmentTypeEnum.DietaryGuidanceFollowup=> "DietaryGuidance - opfølgning (450 kr)",
+        AppointmentTypeEnum.GroupExercise60Min        => "Holdtræning 60 min (150 kr)",
         _ => t.ToString()
     };
 }

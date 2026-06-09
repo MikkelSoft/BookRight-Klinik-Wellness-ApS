@@ -17,9 +17,9 @@ public class CampaignRepository : ICampaignRepo
     public async Task<IReadOnlyList<Campaign>> GetAllAsync() =>
         await _db.Campaigns.OrderBy(c => c.StartDate).ToListAsync();
 
-    public async Task<IReadOnlyList<Campaign>> GetAktiveAsync(DateTime dato) =>
+    public async Task<IReadOnlyList<Campaign>> GetActiveAsync(DateTime date) =>
         await _db.Campaigns
-            .Where(k => k.StartDate.Date <= dato.Date && k.EndDate.Date >= dato.Date)
+            .Where(k => k.StartDate.Date <= date.Date && k.EndDate.Date >= date.Date)
             .ToListAsync();
 
     public async Task AddAsync(Campaign campaign) =>

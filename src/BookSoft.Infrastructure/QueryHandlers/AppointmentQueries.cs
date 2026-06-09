@@ -29,8 +29,8 @@ namespace BookSoft.Infrastructure.QueryHandlers
             string.Join(" ", a.Patient!.FullName.FirstName, a.Patient.FullName.MiddleNames, a.Patient.FullName.LastName).Trim(),
             string.Join(" ", a.Practitioner!.FullName.FirstName, a.Practitioner.FullName.MiddleNames, a.Practitioner.FullName.LastName).Trim(),
             a.Clinic!.ClinicName,
-            a.Pris,
-            a.AnvendtRabatType,
+            a.Price,
+            a.UsedDiscountType,
             a.AppointmentStatus
         );
 

@@ -13,7 +13,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <!-- Facade skal kende Domain-enums (f.eks. AutorisationsTypeEnum) men må ikke afhænge af Infrastructure -->
+    <!-- Facade skal kende Domain-enums (f.eks. AutorisationTypeEnum) men må ikke afhænge af Infrastructure -->
     <ProjectReference Include="..\BookSoft.Domain\BookSoft.Domain.csproj" />
   </ItemGroup>
 

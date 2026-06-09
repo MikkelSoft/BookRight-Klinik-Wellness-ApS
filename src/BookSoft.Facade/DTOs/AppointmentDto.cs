@@ -13,8 +13,8 @@ namespace BookSoft.Facade.DTOs
         string PatientFullNameString,
         string PractitionerFullNameString,
         string ClinicName,
-        decimal Pris,
-        string? AnvendtRabatType,
+        decimal price,
+        string? UsedDiscountType,
         AppointmentStatusEnum Status
     );
 }

@@ -17,9 +17,9 @@ namespace BookSoft.Infrastructure.Migrations
                 {
                     ID = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     Name = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    StartDato = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    StartDate = table.Column<DateTime>(type: "datetime2", nullable: false),
                     EndDate = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    DiscountProcent = table.Column<decimal>(type: "decimal(5,4)", nullable: false),
+                    DiscountPercent = table.Column<decimal>(type: "decimal(5,4)", nullable: false),
                     ValidFor = table.Column<string>(type: "nvarchar(max)", nullable: false)
                 },
                 constraints: table =>
@@ -84,7 +84,7 @@ namespace BookSoft.Infrastructure.Migrations
                     TransactionDate = table.Column<DateTime>(type: "datetime2", nullable: false),
                     Status = table.Column<int>(type: "int", nullable: false),
                     AppointmentType = table.Column<int>(type: "int", nullable: false),
-                    Beloeb = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
+                    Amount = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
                     CampaignID = table.Column<Guid>(type: "uniqueidentifier", nullable: true)
                 },
                 constraints: table =>
@@ -117,8 +117,8 @@ namespace BookSoft.Infrastructure.Migrations
                     PaymentStatus = table.Column<bool>(type: "bit", nullable: false),
                     AppointmentStatus = table.Column<int>(type: "int", nullable: false),
                     AppointmentType = table.Column<int>(type: "int", nullable: false),
-                    Pris = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
-                    AnvendtRabatType = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                    price = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
+                    UsedDiscountType = table.Column<string>(type: "nvarchar(max)", nullable: true)
                 },
                 constraints: table =>
                 {

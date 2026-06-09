@@ -7,10 +7,10 @@ namespace BookSoft.Domain.Entities
     {
         public DateTime Birthday { get; protected set; }
 
-        // total amount spent - bruges til loyality
+        // total amount spent - bruges til udregne loyality level og derved rabat
         public decimal TotalSpent { get; private set; }
 
-        public virtual List<Appointment> Appointments { get; private set; } = new();
+        public virtual List<Appointment> Appointments { get; private set; } = new(); //virtual list anvendes til EF
         public virtual List<Transaction> Transactions { get; private set; } = new();
 
         private Patient() { } // ef core kræver denne
@@ -32,15 +32,15 @@ namespace BookSoft.Domain.Entities
 
         // beregner loyalitetsniveau ud fra de seneste 12 måneder
         // HUSK: transactions skal være loaded (include) inden dette kaldes ellers får man 0
-        public LoyaltyLevelEnum BeregnLoyalitetsNiveau(DateTime nu)
+        public LoyaltyLevelEnum CalcLoyaltyLevel(DateTime now)
         {
-            var grænse = nu.AddMonths(-12);
+            var cutoff = now.AddMonths(-12);
 
-            decimal seneste12Mdr = Transactions
-                .Where(t => t.TransactionDate >= grænse)
-                .Sum(t => t.Beloeb);
+            decimal last12Mo = Transactions
+                .Where(t => t.TransactionDate >= cutoff)
+                .Sum(t => t.Amount);
 
-            return seneste12Mdr switch
+            return last12Mo switch
             {
                 >= 25_000m => LoyaltyLevelEnum.Gold,
                 >= 10_000m => LoyaltyLevelEnum.Silver,
@@ -59,7 +59,7 @@ namespace BookSoft.Domain.Entities
         };
 
         // returnere true hvis patienten har fødselsdag denne måned
-        public bool HarFoedselsdag(DateTime nu) => Birthday.Month == nu.Month;
+        public bool HasBirthday(DateTime now) => Birthday.Month == now.Month;
 
         // opdater patient info - totalspent ændres ikke her
         public void UpdateDetails(string firstName, string middleNames, string lastName,

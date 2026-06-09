@@ -10,11 +10,11 @@ public class TransactionConfig : IEntityTypeConfiguration<Transaction>
     {
         builder.HasKey(t => t.ID);
 
-        builder.Property(t => t.Beloeb)
+        builder.Property(t => t.Amount)
             .HasColumnType("decimal(18,2)")
             .IsRequired();
 
-        // cost er bare en alias property der peger på Beloeb - skal ikke gemmes i db
+        // cost er bare en alias property der peger på Amount - skal ikke gemmes i db
         builder.Ignore(t => t.cost);
     }
 }

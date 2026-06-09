@@ -31,7 +31,7 @@ namespace BookSoft.UseCases.AppointmentUseCases
             aftale.Complete();
 
             // brug prisen fra aftalen - den er allerede beregnet med rabat ved booking
-            var transaktion = Transaction.Create(patient.ID, aftale.AppointmentType, aftale.Pris);
+            var transaktion = Transaction.Create(patient.ID, aftale.AppointmentType, aftale.Price);
             patient.RecordPayment(transaktion.cost);
 
             await _transactionRepo.AddAsync(transaktion);

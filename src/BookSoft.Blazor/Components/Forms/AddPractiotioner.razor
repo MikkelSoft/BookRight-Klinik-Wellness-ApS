@@ -27,11 +27,11 @@
             <input @bind="phone" placeholder="+45 12 34 56 78" />
 
             <label>Speciale</label>
-            <input @bind="specialty" placeholder="fx Fysioterapi, Akupunktur..." />
+            <input @bind="specialty" placeholder="fx Physiotherapy, Acupuncture..." />
 
             <label>Autorisationstype</label>
             <select @bind="autorisationsType">
-                @foreach (var val in Enum.GetValues<AutorisationsTypeEnum>())
+                @foreach (var val in Enum.GetValues<AutorisationTypeEnum>())
                 {
                     <option value="@val">@val</option>
                 }
@@ -61,7 +61,7 @@
     [Parameter] public EventCallback OnCancelled { get; set; }
 
     string firstName = "", middleNames = "", lastName = "", email = "", phone = "", specialty = "";
-    AutorisationsTypeEnum autorisationsType = AutorisationsTypeEnum.Fysioterapeut;
+    AutorisationTypeEnum autorisationsType = AutorisationTypeEnum.Physiotherapist;
     string? errorMsg;
     bool saving;
 
@@ -81,7 +81,7 @@
         else
         {
             firstName = middleNames = lastName = email = phone = specialty = "";
-            autorisationsType = AutorisationsTypeEnum.Fysioterapeut;
+            autorisationsType = AutorisationTypeEnum.Physiotherapist;
         }
         errorMsg = null;
     }
