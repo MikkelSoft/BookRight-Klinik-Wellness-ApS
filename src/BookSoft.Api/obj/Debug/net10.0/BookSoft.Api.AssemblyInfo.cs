@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("BookSoft.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+86ff87e3ab93f0a144ea527e3f50a80c5572ebb1")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9e279f01a8d6c56068cf39f08c970c82530856ea")]
 [assembly: System.Reflection.AssemblyProductAttribute("BookSoft.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("BookSoft.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

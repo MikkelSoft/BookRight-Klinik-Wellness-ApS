@@ -17,9 +17,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\..\BookRight-Klinik-Wellness-ApS\src\BookSoft.Facade\BookSoft.Facade.csproj" />
-    <ProjectReference Include="..\..\..\BookRight-Klinik-Wellness-ApS\src\BookSoft.Infrastructure\BookSoft.Infrastructure.csproj" />
-    <ProjectReference Include="..\..\..\BookRight-Klinik-Wellness-ApS\src\BookSoft.UseCases\BookSoft.UseCases.csproj" />
+    <ProjectReference Include="..\BookSoft.Facade\BookSoft.Facade.csproj" />
+    <ProjectReference Include="..\BookSoft.Infrastructure\BookSoft.Infrastructure.csproj" />
+    <ProjectReference Include="..\BookSoft.UseCases\BookSoft.UseCases.csproj" />
   </ItemGroup>
 
 </Project>
