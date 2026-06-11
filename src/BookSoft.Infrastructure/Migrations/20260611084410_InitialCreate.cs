@@ -16,7 +16,7 @@ namespace BookSoft.Infrastructure.Migrations
                 columns: table => new
                 {
                     ID = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    Name = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    CampaignName = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     StartDate = table.Column<DateTime>(type: "datetime2", nullable: false),
                     EndDate = table.Column<DateTime>(type: "datetime2", nullable: false),
                     DiscountPercent = table.Column<decimal>(type: "decimal(5,4)", nullable: false),
@@ -117,7 +117,7 @@ namespace BookSoft.Infrastructure.Migrations
                     PaymentStatus = table.Column<bool>(type: "bit", nullable: false),
                     AppointmentStatus = table.Column<int>(type: "int", nullable: false),
                     AppointmentType = table.Column<int>(type: "int", nullable: false),
-                    price = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
+                    Price = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
                     UsedDiscountType = table.Column<string>(type: "nvarchar(max)", nullable: true)
                 },
                 constraints: table =>

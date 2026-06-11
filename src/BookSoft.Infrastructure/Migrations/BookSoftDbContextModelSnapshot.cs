@@ -28,9 +28,6 @@ namespace BookSoft.Infrastructure.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<string>("UsedDiscountType")
-                        .HasColumnType("nvarchar(max)");
-
                     b.Property<DateTime>("AppointmentEndTime")
                         .HasColumnType("datetime2");
 
@@ -60,8 +57,11 @@ namespace BookSoft.Infrastructure.Migrations
                     b.Property<Guid>("PractitionerId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<decimal>("price")
+                    b.Property<decimal>("Price")
                         .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("UsedDiscountType")
+                        .HasColumnType("nvarchar(max)");
 
                     b.HasKey("ID");
 
@@ -80,12 +80,12 @@ namespace BookSoft.Infrastructure.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<decimal>("DiscountPercent")
-                        .HasColumnType("decimal(5,4)");
-
-                    b.Property<string>("Name")
+                    b.Property<string>("CampaignName")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<decimal>("DiscountPercent")
+                        .HasColumnType("decimal(5,4)");
 
                     b.Property<DateTime>("EndDate")
                         .HasColumnType("datetime2");
@@ -175,11 +175,11 @@ namespace BookSoft.Infrastructure.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<int>("AppointmentType")
-                        .HasColumnType("int");
-
                     b.Property<decimal>("Amount")
                         .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("AppointmentType")
+                        .HasColumnType("int");
 
                     b.Property<Guid?>("CampaignID")
                         .HasColumnType("uniqueidentifier");
